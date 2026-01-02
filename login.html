@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/auth.css">
+  <title>Iniciar sesión</title>
+</head>
+<body>
+  <main class="auth-wrap">
+    <section class="card auth-card">
+      <header class="auth-head">
+        <div class="logo-badge sm">CP</div>
+        <div>
+          <h1>Bienvenido</h1>
+          <p class="muted">Inicia sesión para ver y organizar tus planes.</p>
+        </div>
+      </header>
+
+      <form class="form" id="loginForm">
+        <label class="field">
+          <span>Email</span>
+          <input id="loginEmail" type="email" placeholder="tucorreo@gmail.com" required>
+        </label>
+
+        <label class="field">
+          <span>Contraseña</span>
+          <input id="loginPassword" type="password" placeholder="••••••••" required>
+        </label>
+
+        <button class="btn primary full" type="submit">Entrar</button>
+
+        <div class="row between small">
+          <a href="./reset.html">Olvidé mi contraseña</a>
+          <a href="./register.html">Crear cuenta</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toastRoot" class="toast-root"></div>
+
+  <!-- ✅ LÓGICA -->
+  <script type="module" src="./js/login.page.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <title>Calendario</title>
+</head>
+<body>
+  <main class="center-wrap">
+    <section class="card hero">
+      <div class="logo-badge">CP</div>
+      <h1>Calendario</h1>
+      <p class="muted">Planes claros, en una sola app. Responsive en cualquier dispositivo.</p>
+      <div class="row gap">
+        <a class="btn primary" href="./login.html">Iniciar sesión</a>
+        <a class="btn" href="./register.html">Crear cuenta</a>
+      </div>
+      <p class="muted small" id="checking" style="margin-top:12px;">Verificando sesión...</p>
+    </section>
+  </main>
+
+  <script type="module">
+    import { auth } from "./js/firebase.js";
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    const label = document.getElementById("checking");
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // ✅ si ya hay sesión, directo a la app
+        window.location.replace("./app.html");
+      } else {
+        // ✅ si no hay sesión, se queda en landing
+        if (label) label.textContent = "Listo. Inicia sesión o crea una cuenta.";
+      }
+    });
+  </script>
+</body>
+</html>

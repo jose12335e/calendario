@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/auth.css">
+  <title>Recuperar contraseña</title>
+</head>
+<body>
+  <main class="auth-wrap">
+    <section class="card auth-card">
+      <header class="auth-head">
+        <div class="logo-badge sm">CP</div>
+        <div>
+          <h1>Recuperar contraseña</h1>
+          <p class="muted">Te enviamos un enlace a tu correo.</p>
+        </div>
+      </header>
+
+      <form class="form">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" placeholder="tucorreo@gmail.com" required>
+        </label>
+
+        <button class="btn primary full" type="submit">Enviar enlace</button>
+
+        <div class="row between small">
+          <a href="./login.html">Volver</a>
+        </div>
+      </form>
+
+      <p class="hint muted small">* Por ahora solo UI. Luego conectamos Firebase Auth.</p>
+    </section>
+  </main>
+</body>
+</html>

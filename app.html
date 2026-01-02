@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <title>Calendario</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-badge sm">CP</div>
+      <div class="brand-text">
+        <strong>Calendario Pareja</strong>
+        <span class="muted small">Planes compartidos</span>
+      </div>
+    </div>
+
+    <nav class="top-actions">
+      <button class="chip" data-open="coupleModal">Vincular pareja</button>
+      <button class="btn ghost" id="btnLogout">Salir</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="panel calendar-panel">
+      <div class="toolbar">
+        <div class="row gap wrap">
+          <button class="seg is-active" data-view="month">Mes</button>
+          <button class="seg" data-view="week">Semana</button>
+          <button class="seg" data-view="day">Día</button>
+        </div>
+
+        <div class="row gap wrap">
+          <button class="btn" id="btnToday">Hoy</button>
+          <button class="btn primary" data-open="eventModal">+ Evento</button>
+        </div>
+      </div>
+
+      <div class="calendar-grid">
+        <div class="cal-head">
+          <span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span>
+        </div>
+
+        <div id="calendarDays" class="cal-body"></div>
+      </div>
+    </section>
+
+    <aside class="panel side-panel">
+      <div class="side-head">
+        <h2>Próximos</h2>
+        <button class="btn small" data-open="filtersModal">Filtros</button>
+      </div>
+
+      <div class="list" id="upcomingList"></div>
+
+      <div class="divider"></div>
+
+      <div class="mini">
+        <h3>Tips</h3>
+        <p class="muted small">Crea eventos con visibilidad “Pareja” o “Privado”.</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- FAB móvil -->
+  <button class="fab" aria-label="Crear evento" data-open="eventModal">+</button>
+
+  <!-- Modal: Crear/Editar Evento -->
+  <div class="modal" id="eventModal" aria-hidden="true">
+    <div class="backdrop" data-close></div>
+    <div class="modal-card">
+      <header class="modal-head">
+        <h3 id="eventModalTitle">Nuevo evento</h3>
+        <button class="icon-btn" data-close aria-label="Cerrar">✕</button>
+      </header>
+
+      <form class="form grid2" id="eventForm">
+        <label class="field">
+          <span>Título</span>
+          <input id="evTitle" type="text" placeholder="Cena / reunión / gym..." required>
+        </label>
+
+        <label class="field">
+          <span>Color</span>
+          <input id="evColor" type="color" value="#6ea8fe">
+        </label>
+
+        <label class="field">
+          <span>Inicio</span>
+          <input id="evStart" type="datetime-local" required>
+        </label>
+
+        <label class="field">
+          <span>Fin</span>
+          <input id="evEnd" type="datetime-local" required>
+        </label>
+
+        <label class="field full">
+          <span>Lugar</span>
+          <input id="evLocation" type="text" placeholder="Santo Domingo / casa / oficina...">
+        </label>
+
+        <label class="field full">
+          <span>Descripción</span>
+          <textarea id="evDesc" rows="3" placeholder="Detalles del evento..."></textarea>
+        </label>
+
+        <div class="row gap between full">
+          <label class="check">
+            <input id="evAllDay" type="checkbox">
+            <span>Todo el día</span>
+          </label>
+
+          <label class="field" style="min-width: 180px;">
+            <span>Visibilidad</span>
+            <select id="evVisibility">
+              <option value="couple">Pareja</option>
+              <option value="private">Privado</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row gap full">
+          <button type="button" class="btn ghost" data-close>Cancelar</button>
+          <button type="submit" class="btn primary" id="btnSaveEvent">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Vincular Pareja -->
+  <div class="modal" id="coupleModal" aria-hidden="true">
+    <div class="backdrop" data-close></div>
+    <div class="modal-card">
+      <header class="modal-head">
+        <h3>Vincular pareja</h3>
+        <button class="icon-btn" data-close aria-label="Cerrar">✕</button>
+      </header>
+
+      <div class="tabs">
+        <button class="tab is-active" data-tab="create">Crear vínculo</button>
+        <button class="tab" data-tab="join">Unirme</button>
+      </div>
+
+      <div class="tabpanes">
+        <div class="pane is-active" data-pane="create">
+          <p class="muted small">Genera un código y compártelo con tu pareja.</p>
+          <div class="code-box">
+            <span class="code" id="joinCodeText">----</span>
+            <button class="btn small" id="btnCopyCode" type="button">Copiar</button>
+          </div>
+          <p class="muted small" style="margin-top:10px;">
+            Si aún no tienes vínculo, aquí se generará uno automáticamente.
+          </p>
+        </div>
+
+        <div class="pane" data-pane="join">
+          <p class="muted small">Pega el código que te enviaron.</p>
+          <label class="field">
+            <span>Código</span>
+            <input id="joinCodeInput" type="text" placeholder="ABCD-1234">
+          </label>
+          <button class="btn primary full" id="btnJoinCode" type="button">Vincular</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Filtros -->
+  <div class="modal" id="filtersModal" aria-hidden="true">
+    <div class="backdrop" data-close></div>
+    <div class="modal-card">
+      <header class="modal-head">
+        <h3>Filtros</h3>
+        <button class="icon-btn" data-close aria-label="Cerrar">✕</button>
+      </header>
+
+      <div class="form">
+        <label class="check">
+          <input id="chkPartner" type="checkbox" checked>
+          <span>Mostrar eventos de mi pareja</span>
+        </label>
+
+        <label class="check">
+          <input id="chkMine" type="checkbox" checked>
+          <span>Mostrar mis eventos</span>
+        </label>
+
+        <label class="field">
+          <span>Rango</span>
+          <select id="rangeSelect">
+            <option value="7">Próximos 7 días</option>
+            <option value="30" selected>Próximos 30 días</option>
+            <option value="all">Todo</option>
+          </select>
+        </label>
+
+        <button class="btn primary full" id="btnApplyFilters" type="button" data-close>Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastRoot" class="toast-root"></div>
+
+  <!-- ✅ LÓGICA REAL -->
+  <script type="module" src="./js/main.app.js"></script>
+</body>
+</html>

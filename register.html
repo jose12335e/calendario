@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/auth.css">
+  <title>Crear cuenta</title>
+</head>
+<body>
+  <main class="auth-wrap">
+    <section class="card auth-card">
+      <header class="auth-head">
+        <div class="logo-badge sm">CP</div>
+        <div>
+          <h1>Crear cuenta</h1>
+          <p class="muted">Regístrate para empezar a planificar en pareja.</p>
+        </div>
+      </header>
+
+      <form class="form">
+        <label class="field">
+          <span>Nombre</span>
+          <input type="text" placeholder="Tu nombre" required>
+        </label>
+
+        <label class="field">
+          <span>Email</span>
+          <input type="email" placeholder="tucorreo@gmail.com" required>
+        </label>
+
+        <label class="field">
+          <span>Contraseña</span>
+          <input type="password" placeholder="••••••••" required>
+        </label>
+
+        <button class="btn primary full" type="submit">Crear cuenta</button>
+
+        <div class="row between small">
+          <a href="./login.html">Ya tengo cuenta</a>
+        </div>
+      </form>
+
+      <p class="hint muted small">* Por ahora solo UI. Luego conectamos Firebase Auth.</p>
+    </section>
+  </main>
+</body>
+</html>
